@@ -1,8 +1,6 @@
 # Discover
 
-Marketplace for buying and selling authentic sneakers and streetwear.
-
-Dark Anchr-inspired UI with StockX-style product grid, live asks, and sell flow.
+Night market for sneakers and streetwear — browse verified finds, list deadstock, clear what moves.
 
 ## Local development
 

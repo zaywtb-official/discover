@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Outfit, Syne } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+const display = Syne({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const body = Outfit({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Discover — Buy & Sell Authentic Sneakers",
+  title: "Discover — Find & list authentic pairs",
   description:
-    "The marketplace for authentic sneakers and streetwear. Buy verified pairs or sell what you don't wear.",
+    "Discover is a night market for sneakers and streetwear. Browse verified finds, list what you don't wear, clear what moves.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-bg antialiased">{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
+      <body className="min-h-full bg-void antialiased">{children}</body>
     </html>
   );
 }
