@@ -1,11 +1,13 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import {
+  googleConfigured,
   isAdminAuthenticated,
-  isLocalAdminFallback,
+  isLocalGoogleFallback,
 } from "@/lib/admin-auth";
 import { listProducts } from "@/lib/products";
-import { connection } from "next/server";
 
 export const instant = false;
 
@@ -25,7 +27,12 @@ export default async function AdminPage() {
             Manage products that appear on the marketplace.
           </p>
           <div className="mt-10 text-left">
-            <AdminLoginForm localHint={isLocalAdminFallback()} />
+            <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+              <AdminLoginForm
+                localFallback={isLocalGoogleFallback()}
+                googleReady={googleConfigured()}
+              />
+            </Suspense>
           </div>
         </div>
       </div>

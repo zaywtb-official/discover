@@ -13,17 +13,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Admin: [http://localhost:3000/admin](http://localhost:3000/admin)  
-Local password when `ADMIN_PASSWORD` is unset: `discover-local`
+Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-## Admin
+- Without Google credentials (local only): use **Continue locally (dev)**
+- With Google OAuth: **Continue with Google** — only `zaywtb@gmail.com` is allowed
 
-- Sign in with `ADMIN_PASSWORD` (Cursor App Secrets or Vercel env)
-- Create / edit / delete listings (brand, name, image URL, ask, last sale, condition, category)
-- Products are stored in Postgres (`cursor-app.json`)
+## Admin auth
+
+1. Create a Google Cloud OAuth client (Web application)
+2. Add authorized redirect URI: `https://YOUR_DOMAIN/api/admin/google/callback`
+3. Set secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 
 ## Deploy on Vercel
 
 1. Import `zaywtb-official/discover` at [vercel.com/new](https://vercel.com/new)
-2. Add env vars: `ADMIN_PASSWORD` and a Postgres `DATABASE_URL`
+2. Add env vars: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and Postgres `DATABASE_URL`
 3. Deploy — migrations run after `next build`
