@@ -1,6 +1,8 @@
 # Discover
 
-Landing site for Discover — find places, paths, and moments beyond your usual route.
+Marketplace for buying and selling authentic sneakers and streetwear.
+
+Dark Anchr-inspired UI with StockX-style product grid, live asks, and sell flow.
 
 ## Local development
 
@@ -13,8 +15,6 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy on Vercel
 
-1. Push this repo to GitHub (`zaywtb-official/discover`).
-2. In [Vercel](https://vercel.com/new), import the `discover` repository.
-3. Leave the defaults (Next.js is detected automatically) and deploy.
-
-Every push to `main` triggers a new production deploy.
+1. Push to GitHub (`zaywtb-official/discover`).
+2. Import the repo at [vercel.com/new](https://vercel.com/new).
+3. Deploy with default Next.js settings.

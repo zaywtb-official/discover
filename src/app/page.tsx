@@ -1,140 +1,174 @@
 import Image from "next/image";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { ProductCard } from "@/components/ProductCard";
+import { SiteHeader } from "@/components/SiteHeader";
+import { categories, products } from "@/data/products";
 
 export default function Home() {
   return (
-    <div className="min-h-full bg-paper text-ink">
-      <header className="absolute inset-x-0 top-0 z-20">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-10">
-          <a
-            href="#top"
-            className="font-[family-name:var(--font-display)] text-lg tracking-tight text-white"
-          >
-            Discover
-          </a>
-          <a
-            href="#start"
-            className="cta-underline relative text-sm font-medium text-white/90 transition-colors hover:text-white"
-          >
-            Get early access
-          </a>
-        </div>
-      </header>
+    <div id="top" className="min-h-full bg-bg text-text">
+      <SiteHeader />
 
-      <main id="top">
+      <main>
         <section className="relative min-h-[100svh] overflow-hidden">
           <div className="absolute inset-0">
             <Image
               src="/hero.jpg"
-              alt="Misty mountain lake at dawn, inviting exploration"
+              alt="Sneaker collection ready to trade"
               fill
               priority
               sizes="100vw"
-              className="hero-media object-cover object-center"
+              className="object-cover object-center opacity-55"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(15,47,38,0.45) 0%, rgba(15,47,38,0.25) 42%, rgba(15,47,38,0.72) 100%)",
+                  "linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.5) 36%, rgba(0,0,0,.82) 68%, rgba(0,0,0,.97) 88%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 35%, transparent 65%, rgba(0,0,0,.45) 100%)",
               }}
             />
           </div>
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-6 pb-16 pt-28 md:px-10 md:pb-24">
-            <p className="animate-rise font-[family-name:var(--font-display)] text-5xl leading-none tracking-tight text-white sm:text-7xl md:text-8xl">
-              Discover
+          <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-16 pt-36 md:grid-cols-[1.2fr_0.8fr] md:px-8 md:pt-40">
+            <div>
+              <h1 className="animate-rise max-w-xl text-5xl font-bold leading-[1.05] tracking-[-0.025em] text-white sm:text-6xl md:text-7xl">
+                Buy &amp; sell{" "}
+                <span className="text-accent-top">authentic</span> sneakers.
+              </h1>
+            </div>
+            <div className="animate-rise-delay max-w-md md:justify-self-end">
+              <p className="text-base leading-relaxed text-body md:text-lg">
+                Discover is the marketplace for verified pairs and streetwear.
+                Live market prices. Real sellers. Ships when it clears.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#shop"
+                  className="btn-accent inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
+                >
+                  Shop now
+                </a>
+                <a
+                  href="#sell"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Sell with us
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-bg px-5 py-10 md:px-8">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 text-sm text-muted">
+            <p>
+              <span className="font-medium text-text">Every pair authenticated</span>
+              {" — "}before it ships to you
             </p>
-            <h1 className="animate-rise-delay mt-6 max-w-xl text-2xl font-medium leading-snug text-white/95 sm:text-3xl">
-              Find what&apos;s waiting just beyond your usual route.
-            </h1>
-            <p className="animate-rise-delay-2 mt-4 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
-              Quiet trails, neighborhood gems, and one-off moments—mapped for people who like to wander with purpose.
+            <p>
+              <span className="font-medium text-text">Verified sellers</span>
+              {" — "}market asks &amp; bids
             </p>
-            <div className="animate-rise-delay-2 mt-10 flex flex-wrap items-center gap-6">
+            <p>
+              <span className="font-medium text-text">Fast payouts</span>
+              {" — "}sell what you don&apos;t wear
+            </p>
+          </div>
+        </section>
+
+        <section id="shop" className="bg-bg px-5 pb-8 pt-4 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {categories.map((category, index) => (
+                <a
+                  key={category}
+                  href="#shop"
+                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                    index === 0
+                      ? "border-white bg-white text-black"
+                      : "border-border text-body hover:border-border-strong hover:text-white"
+                  }`}
+                >
+                  {category}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="drops" className="bg-bg px-5 pb-20 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                  Trending now
+                </h2>
+                <p className="mt-2 text-sm text-muted">
+                  Live lowest asks across the marketplace
+                </p>
+              </div>
               <a
-                id="start"
-                href="#how"
-                className="inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-sm font-semibold text-spruce-deep transition hover:bg-mist"
+                href="#shop"
+                className="text-sm font-medium text-body transition hover:text-white"
               >
-                Start exploring
+                See all →
               </a>
-              <a
-                href="#how"
-                className="cta-underline relative text-sm font-medium text-white/90"
-              >
-                See how it works
-              </a>
+            </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
             </div>
           </div>
         </section>
 
         <section
-          id="how"
-          className="border-t border-fog bg-[linear-gradient(160deg,#f7faf8_0%,#eef4f1_55%,#dce9e2_100%)] px-6 py-24 md:px-10"
+          id="authenticated"
+          className="border-y border-border bg-surface px-5 py-24 md:px-8"
         >
-          <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-lichen">
-              How it works
-            </p>
-            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl leading-tight tracking-tight text-ink md:text-5xl">
-              Three steps from curiosity to somewhere new.
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              Authenticity before it ships
             </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/70">
-              Discover keeps the map simple so the adventure stays in the world, not in the app.
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-body">
+              Every purchase routes through verification. If it isn&apos;t real,
+              it doesn&apos;t leave the warehouse — and you don&apos;t pay.
             </p>
-
-            <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-              <li>
-                <p className="font-[family-name:var(--font-display)] text-5xl text-spruce/30">
-                  01
-                </p>
-                <h3 className="mt-4 text-xl font-semibold text-ink">Tell us your pace</h3>
-                <p className="mt-3 text-base leading-relaxed text-ink/70">
-                  Quick stroll, half-day hike, or an evening out—set the mood once.
-                </p>
-              </li>
-              <li>
-                <p className="font-[family-name:var(--font-display)] text-5xl text-spruce/30">
-                  02
-                </p>
-                <h3 className="mt-4 text-xl font-semibold text-ink">Get a short list</h3>
-                <p className="mt-3 text-base leading-relaxed text-ink/70">
-                  A handful of nearby finds, not an endless feed. Each pick has a reason.
-                </p>
-              </li>
-              <li>
-                <p className="font-[family-name:var(--font-display)] text-5xl text-spruce/30">
-                  03
-                </p>
-                <h3 className="mt-4 text-xl font-semibold text-ink">Go, then mark it</h3>
-                <p className="mt-3 text-base leading-relaxed text-ink/70">
-                  Save what moved you. Your map grows into a personal atlas of favorites.
-                </p>
-              </li>
-            </ol>
           </div>
         </section>
 
-        <section className="bg-spruce-deep px-6 py-24 text-mist md:px-10">
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <section id="sell" className="relative overflow-hidden bg-bg px-5 py-24 md:px-8">
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(29,95,255,.28), rgba(29,95,255,.08) 45%, transparent 70%)",
+            }}
+            aria-hidden
+          />
+          <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <h2 className="font-[family-name:var(--font-display)] text-4xl leading-tight tracking-tight md:text-5xl">
-                Ready when you are.
+              <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
+                Turn deadstock into cash
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-mist/75">
-                Early access opens soon. Leave your inbox if you want first routes in your city.
+              <p className="mt-4 text-base leading-relaxed text-body md:text-lg">
+                List in minutes. Set your ask. Get paid when it sells — no
+                storefront required.
               </p>
             </div>
-            <WaitlistForm />
+            <a
+              href="#sell"
+              className="btn-accent inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
+            >
+              Start selling
+            </a>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-spruce-deep px-6 py-8 text-sm text-mist/60 md:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-[family-name:var(--font-display)] text-mist">Discover</p>
-          <p>Built for wandering with purpose.</p>
+      <footer className="border-t border-border bg-bg px-5 py-10 text-sm text-muted md:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-semibold text-white">Discover</p>
+          <p>Buy &amp; sell authentic sneakers and streetwear.</p>
         </div>
       </footer>
     </div>

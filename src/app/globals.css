@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #14201c;
-  --mist: #eef4f1;
-  --fog: #d7e5de;
-  --spruce: #1f4d3f;
-  --spruce-deep: #0f2f26;
-  --lichen: #6f9b86;
-  --sunlit: #c9a45c;
-  --paper: #f7faf8;
-  --background: var(--paper);
-  --foreground: var(--ink);
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --card: #101010;
+  --card-well: #161616;
+  --border: #212121;
+  --border-strong: #2a2a2a;
+  --text: #fafafa;
+  --body: #c5c6c9;
+  --muted: #71717a;
+  --accent: #0551ff;
+  --accent-top: #396fff;
+  --accent-border: #043bde;
+  --accent-shine: #608cff;
+  --background: var(--bg);
+  --foreground: var(--text);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: var(--ink);
-  --color-mist: var(--mist);
-  --color-fog: var(--fog);
-  --color-spruce: var(--spruce);
-  --color-spruce-deep: var(--spruce-deep);
-  --color-lichen: var(--lichen);
-  --color-sunlit: var(--sunlit);
-  --color-paper: var(--paper);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-well: var(--card-well);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-top: var(--accent-top);
+  --color-accent-border: var(--accent-border);
+  --color-accent-shine: var(--accent-shine);
+  --font-sans: var(--font-geist-sans);
 }
 
 * {
@@ -38,15 +47,15 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(1rem);
   }
   to {
     opacity: 1;
@@ -54,56 +63,55 @@ body {
   }
 }
 
-@keyframes drift {
-  from {
-    transform: scale(1.08) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1) translate3d(0, -1.5%, 0);
-  }
-}
-
-@keyframes underline-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .animate-rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-rise-delay {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .animate-rise-delay-2 {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
-.hero-media {
-  animation: drift 18s ease-out both;
-}
-
-.cta-underline::after {
-  content: "";
+.nav-blur {
+  pointer-events: none;
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.2em;
-  height: 2px;
-  background: currentColor;
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.35s ease;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
 
-.cta-underline:hover::after,
-.cta-underline:focus-visible::after {
-  transform: scaleX(1);
+.btn-accent {
+  background: linear-gradient(0deg, var(--accent), var(--accent-top));
+  border: 1px solid var(--accent-border);
+  box-shadow: inset 0 1px 0 var(--accent-shine);
+  color: white;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+.product-card {
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.product-card:hover {
+  border-color: #3a3a3a;
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,8 +121,11 @@ body {
 
   .animate-rise,
   .animate-rise-delay,
-  .animate-rise-delay-2,
-  .hero-media {
+  .animate-rise-delay-2 {
     animation: none;
+  }
+
+  .product-card:hover {
+    transform: none;
   }
 }

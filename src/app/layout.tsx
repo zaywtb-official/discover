@@ -1,26 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const body = Manrope({
-  variable: "--font-body",
+const geist = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Discover",
-  description: "Find the places, paths, and moments waiting just beyond your usual route.",
+  title: "Discover — Buy & Sell Authentic Sneakers",
+  description:
+    "The marketplace for authentic sneakers and streetwear. Buy verified pairs or sell what you don't wear.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="min-h-full antialiased">{children}</body>
+    <html lang="en" className={`${geist.variable} h-full`}>
+      <body className="min-h-full bg-bg antialiased">{children}</body>
     </html>
   );
 }
