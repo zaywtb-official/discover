@@ -1,5 +1,4 @@
-import Image from "next/image";
-import type { Product } from "@/data/products";
+import type { Product } from "@/lib/products";
 
 function formatMoney(value: number) {
   return `$${value.toLocaleString("en-US")}`;
@@ -14,13 +13,12 @@ export function ProductCard({ product }: { product: Product }) {
       href={`#item-${product.id}`}
       className="product-card group block overflow-hidden rounded-2xl border border-border bg-card"
     >
-      <div className="relative aspect-square bg-card-well">
-        <Image
-          src={product.image}
+      <div className="relative aspect-square overflow-hidden bg-card-well">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.imageUrl}
           alt={`${product.brand} ${product.name}`}
-          fill
-          sizes="(max-width: 768px) 50vw, 25vw"
-          className="object-cover transition duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
         />
       </div>
       <div className="space-y-1.5 p-4">

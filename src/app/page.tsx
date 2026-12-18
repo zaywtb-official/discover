@@ -1,9 +1,45 @@
 import Image from "next/image";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader } from "@/components/SiteHeader";
-import { categories, products } from "@/data/products";
+import { categories, listProducts } from "@/lib/products";
+
+export const instant = false;
+
+async function ProductMarket() {
+  await connection();
+  const products = await listProducts();
+
+  if (products.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">
+        <p className="text-lg font-medium text-white">Market is clear</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+          No products are listed yet. Sign in to admin to post your own
+          inventory.
+        </p>
+        <a
+          href="/admin"
+          className="btn-accent mt-6 inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
+        >
+          Open admin
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
+
   return (
     <div id="top" className="min-h-full bg-bg text-text">
       <SiteHeader />
@@ -103,21 +139,19 @@ export default function Home() {
                   Trending now
                 </h2>
                 <p className="mt-2 text-sm text-muted">
-                  Live lowest asks across the marketplace
+                  Listings go live here when you add them in admin
                 </p>
               </div>
-              <a
-                href="#shop"
-                className="text-sm font-medium text-body transition hover:text-white"
-              >
-                See all →
-              </a>
             </div>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <Suspense
+              fallback={
+                <div className="rounded-2xl border border-border px-6 py-16 text-center text-sm text-muted">
+                  Loading market…
+                </div>
+              }
+            >
+              <ProductMarket />
+            </Suspense>
           </div>
         </section>
 
@@ -168,7 +202,12 @@ export default function Home() {
       <footer className="border-t border-border bg-bg px-5 py-10 text-sm text-muted md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-white">Discover</p>
-          <p>Buy &amp; sell authentic sneakers and streetwear.</p>
+          <div className="flex gap-4">
+            <p>Buy &amp; sell authentic sneakers and streetwear.</p>
+            <a href="/admin" className="text-muted hover:text-white">
+              Admin
+            </a>
+          </div>
         </div>
       </footer>
     </div>

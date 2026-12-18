@@ -70,10 +70,10 @@ export function SiteHeader() {
             </div>
           </form>
           <a
-            href="#sell"
+            href="/admin"
             className="hidden text-sm font-medium text-white/80 transition hover:text-white sm:inline"
           >
-            Log in
+            Admin
           </a>
         </div>
       </header>
