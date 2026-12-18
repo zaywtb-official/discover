@@ -1,15 +1,22 @@
 "use client";
 
 import { FormEvent } from "react";
+import { AccountMenu } from "@/components/AccountMenu";
+import type { SessionUser } from "@/lib/auth-types";
 
 const links = [
   { href: "#shop", label: "Shop" },
-  { href: "#sell", label: "Sell" },
-  { href: "#authenticated", label: "Authenticity" },
   { href: "#drops", label: "Drops" },
+  { href: "#authenticated", label: "Authenticity" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({
+  user,
+  localFallback,
+}: {
+  user: SessionUser | null;
+  localFallback: boolean;
+}) {
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
   }
@@ -64,17 +71,9 @@ export function SiteHeader() {
                 placeholder="Search brand, model…"
                 className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40"
               />
-              <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-white/50 sm:inline">
-                ⌘K
-              </kbd>
             </div>
           </form>
-          <a
-            href="/admin"
-            className="hidden text-sm font-medium text-white/80 transition hover:text-white sm:inline"
-          >
-            Admin
-          </a>
+          <AccountMenu user={user} localFallback={localFallback} />
         </div>
       </header>
     </div>

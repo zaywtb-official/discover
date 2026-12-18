@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { ProductCard } from "@/components/ProductCard";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteChrome } from "@/components/SiteChrome";
 import { categories, listProducts } from "@/lib/products";
 
 export const instant = false;
@@ -16,15 +16,8 @@ async function ProductMarket() {
       <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">
         <p className="text-lg font-medium text-white">Market is clear</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          No products are listed yet. Sign in to admin to post your own
-          inventory.
+          New verified drops appear here when inventory is posted by Discover.
         </p>
-        <a
-          href="/admin"
-          className="btn-accent mt-6 inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
-        >
-          Open admin
-        </a>
       </div>
     );
   }
@@ -39,10 +32,11 @@ async function ProductMarket() {
 }
 
 export default function Home() {
-
   return (
     <div id="top" className="min-h-full bg-bg text-text">
-      <SiteHeader />
+      <Suspense fallback={null}>
+        <SiteChrome />
+      </Suspense>
 
       <main>
         <section className="relative min-h-[100svh] overflow-hidden">
@@ -67,27 +61,21 @@ export default function Home() {
           <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-16 pt-36 md:grid-cols-[1.2fr_0.8fr] md:px-8 md:pt-40">
             <div>
               <h1 className="animate-rise max-w-xl text-5xl font-bold leading-[1.05] tracking-[-0.025em] text-white sm:text-6xl md:text-7xl">
-                Buy &amp; sell{" "}
+                Shop{" "}
                 <span className="text-accent-top">authentic</span> sneakers.
               </h1>
             </div>
             <div className="animate-rise-delay max-w-md md:justify-self-end">
               <p className="text-base leading-relaxed text-body md:text-lg">
-                Discover is the marketplace for verified pairs and streetwear.
-                Live market prices. Real sellers. Ships when it clears.
+                Discover is a curated marketplace for verified pairs and
+                streetwear — listed by us, ready to ship when they clear.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8">
                 <a
                   href="#shop"
                   className="btn-accent inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
                 >
                   Shop now
-                </a>
-                <a
-                  href="#sell"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Sell with us
                 </a>
               </div>
             </div>
@@ -101,12 +89,12 @@ export default function Home() {
               {" — "}before it ships to you
             </p>
             <p>
-              <span className="font-medium text-text">Verified sellers</span>
-              {" — "}market asks &amp; bids
+              <span className="font-medium text-text">Curated inventory</span>
+              {" — "}hand-picked drops only
             </p>
             <p>
-              <span className="font-medium text-text">Fast payouts</span>
-              {" — "}sell what you don&apos;t wear
+              <span className="font-medium text-text">Buyer protection</span>
+              {" — "}verified before delivery
             </p>
           </div>
         </section>
@@ -133,15 +121,13 @@ export default function Home() {
 
         <section id="drops" className="bg-bg px-5 pb-20 md:px-8">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  Trending now
-                </h2>
-                <p className="mt-2 text-sm text-muted">
-                  Listings go live here when you add them in admin
-                </p>
-              </div>
+            <div className="mb-8">
+              <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                Trending now
+              </h2>
+              <p className="mt-2 text-sm text-muted">
+                Live lowest asks across the marketplace
+              </p>
             </div>
             <Suspense
               fallback={
@@ -169,45 +155,12 @@ export default function Home() {
             </p>
           </div>
         </section>
-
-        <section id="sell" className="relative overflow-hidden bg-bg px-5 py-24 md:px-8">
-          <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(29,95,255,.28), rgba(29,95,255,.08) 45%, transparent 70%)",
-            }}
-            aria-hidden
-          />
-          <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
-                Turn deadstock into cash
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-body md:text-lg">
-                List in minutes. Set your ask. Get paid when it sells — no
-                storefront required.
-              </p>
-            </div>
-            <a
-              href="#sell"
-              className="btn-accent inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold"
-            >
-              Start selling
-            </a>
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-border bg-bg px-5 py-10 text-sm text-muted md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-white">Discover</p>
-          <div className="flex gap-4">
-            <p>Buy &amp; sell authentic sneakers and streetwear.</p>
-            <a href="/admin" className="text-muted hover:text-white">
-              Admin
-            </a>
-          </div>
+          <p>Authentic sneakers and streetwear, curated by Discover.</p>
         </div>
       </footer>
     </div>

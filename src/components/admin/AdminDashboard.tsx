@@ -62,8 +62,8 @@ export function AdminDashboard({
   );
 
   async function logout() {
-    await fetch("/api/admin/logout", { method: "POST" });
-    router.replace("/admin");
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.replace("/");
     router.refresh();
   }
 
@@ -148,6 +148,9 @@ export function AdminDashboard({
           </h1>
         </div>
         <div className="flex gap-3">
+          <a href="/account" className="text-sm text-body hover:text-white">
+            Account
+          </a>
           <a href="/" className="text-sm text-body hover:text-white">
             View site
           </a>

@@ -1,42 +1,20 @@
-import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
-import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
-import {
-  googleConfigured,
-  isAdminAuthenticated,
-  isLocalGoogleFallback,
-} from "@/lib/admin-auth";
+import { getCurrentUser } from "@/lib/auth";
 import { listProducts } from "@/lib/products";
 
 export const instant = false;
 
 export default async function AdminPage() {
   await connection();
-  const authed = await isAdminAuthenticated();
+  const user = await getCurrentUser();
 
-  if (!authed) {
-    return (
-      <div className="min-h-full bg-bg px-5 py-24 text-text">
-        <div className="mx-auto max-w-lg text-center">
-          <p className="text-sm text-muted">Discover</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
-            Admin sign in
-          </h1>
-          <p className="mt-3 text-sm text-body">
-            Manage products that appear on the marketplace.
-          </p>
-          <div className="mt-10 text-left">
-            <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
-              <AdminLoginForm
-                localFallback={isLocalGoogleFallback()}
-                googleReady={googleConfigured()}
-              />
-            </Suspense>
-          </div>
-        </div>
-      </div>
-    );
+  if (!user) {
+    redirect("/account");
+  }
+  if (!user.isAdmin) {
+    redirect("/account");
   }
 
   const products = await listProducts();

@@ -5,13 +5,13 @@ import {
   appOrigin,
   googleCallbackUrl,
   googleConfigured,
-} from "@/lib/admin-auth";
+} from "@/lib/auth";
 
 export async function GET(request: Request) {
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim() ?? "";
   if (!googleConfigured()) {
     return NextResponse.redirect(
-      new URL("/admin?error=google_not_configured", appOrigin(request)),
+      new URL("/account?error=google_not_configured", appOrigin(request)),
     );
   }
 

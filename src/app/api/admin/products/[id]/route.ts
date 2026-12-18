@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin-auth";
+import { requireAdmin } from "@/lib/auth";
 import { deleteProduct, updateProduct } from "@/lib/products";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function PUT(request: Request, { params }: Params) {
-  const denied = await requireAdmin();
-  if (denied) return denied;
+  const admin = await requireAdmin();
+  if (admin instanceof Response) return admin;
   const { id } = await params;
 
   let body: Record<string, unknown>;
@@ -39,8 +39,8 @@ export async function PUT(request: Request, { params }: Params) {
 }
 
 export async function DELETE(_request: Request, { params }: Params) {
-  const denied = await requireAdmin();
-  if (denied) return denied;
+  const admin = await requireAdmin();
+  if (admin instanceof Response) return admin;
   const { id } = await params;
   const ok = await deleteProduct(id);
   if (!ok) {

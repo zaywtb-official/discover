@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin-auth";
+import { requireAdmin } from "@/lib/auth";
 import { createProduct, listProducts } from "@/lib/products";
 
 export async function GET() {
-  const denied = await requireAdmin();
-  if (denied) return denied;
+  const admin = await requireAdmin();
+  if (admin instanceof Response) return admin;
   const products = await listProducts();
   return NextResponse.json({ products });
 }
 
 export async function POST(request: Request) {
-  const denied = await requireAdmin();
-  if (denied) return denied;
+  const admin = await requireAdmin();
+  if (admin instanceof Response) return admin;
 
   let body: Record<string, unknown>;
   try {

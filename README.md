@@ -1,8 +1,8 @@
 # Discover
 
-Marketplace for buying and selling authentic sneakers and streetwear.
+Curated marketplace for authentic sneakers and streetwear.
 
-The public market starts empty. Add real inventory from `/admin`.
+Inventory is managed only by the Discover admin (`zaywtb@gmail.com`). Buyers shop the market — there is no public seller flow.
 
 ## Local development
 
@@ -13,19 +13,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
+Use the **account circle** (top right):
 
-- Without Google credentials (local only): use **Continue locally (dev)**
-- With Google OAuth: **Continue with Google** — only `zaywtb@gmail.com` is allowed
+- Continue with Google (when OAuth secrets are set)
+- Local buyer / Local admin (dev fallback)
 
-## Admin auth
+Account portal: purchases, payment methods on file, account status.  
+Admin panel appears in that menu only for `zaywtb@gmail.com`.
 
-1. Create a Google Cloud OAuth client (Web application)
-2. Add authorized redirect URI: `https://YOUR_DOMAIN/api/admin/google/callback`
-3. Set secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
+## Google OAuth
+
+1. Create a Google Cloud OAuth web client
+2. Redirect URI: `https://YOUR_DOMAIN/api/auth/google/callback`
+3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 
 ## Deploy on Vercel
 
-1. Import `zaywtb-official/discover` at [vercel.com/new](https://vercel.com/new)
-2. Add env vars: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and Postgres `DATABASE_URL`
-3. Deploy — migrations run after `next build`
+1. Import `zaywtb-official/discover`
+2. Add Google secrets + Postgres `DATABASE_URL`
+3. Deploy

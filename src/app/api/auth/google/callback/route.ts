@@ -1,24 +1,22 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
-  ADMIN_COOKIE,
   OAUTH_ORIGIN_COOKIE,
   OAUTH_STATE_COOKIE,
+  SESSION_COOKIE,
   appOrigin,
-  createAdminSession,
+  createUserSession,
   googleCallbackUrl,
   googleConfigured,
-  isAllowedAdminEmail,
-} from "@/lib/admin-auth";
+  upsertAccount,
+} from "@/lib/auth";
 
-type TokenResponse = {
-  access_token?: string;
-  error?: string;
-};
-
+type TokenResponse = { access_token?: string };
 type UserInfo = {
   email?: string;
   email_verified?: boolean;
+  name?: string;
+  picture?: string;
 };
 
 function clearOauthCookies(response: NextResponse) {
@@ -44,7 +42,7 @@ export async function GET(request: Request) {
 
   if (oauthError) {
     const response = NextResponse.redirect(
-      new URL(`/admin?error=${encodeURIComponent(oauthError)}`, origin),
+      new URL(`/account?error=${encodeURIComponent(oauthError)}`, origin),
     );
     clearOauthCookies(response);
     return response;
@@ -52,7 +50,7 @@ export async function GET(request: Request) {
 
   if (!googleConfigured() || !code || !state) {
     const response = NextResponse.redirect(
-      new URL("/admin?error=invalid_callback", origin),
+      new URL("/account?error=invalid_callback", origin),
     );
     clearOauthCookies(response);
     return response;
@@ -61,7 +59,7 @@ export async function GET(request: Request) {
   const expectedState = jar.get(OAUTH_STATE_COOKIE)?.value;
   if (!expectedState || expectedState !== state) {
     const response = NextResponse.redirect(
-      new URL("/admin?error=invalid_state", origin),
+      new URL("/account?error=invalid_state", origin),
     );
     clearOauthCookies(response);
     return response;
@@ -85,7 +83,7 @@ export async function GET(request: Request) {
   const tokenJson = (await tokenRes.json()) as TokenResponse;
   if (!tokenRes.ok || !tokenJson.access_token) {
     const response = NextResponse.redirect(
-      new URL("/admin?error=token_exchange", origin),
+      new URL("/account?error=token_exchange", origin),
     );
     clearOauthCookies(response);
     return response;
@@ -97,24 +95,21 @@ export async function GET(request: Request) {
   const user = (await userRes.json()) as UserInfo;
   if (!userRes.ok || !user.email || user.email_verified === false) {
     const response = NextResponse.redirect(
-      new URL("/admin?error=email_unverified", origin),
+      new URL("/account?error=email_unverified", origin),
     );
     clearOauthCookies(response);
     return response;
   }
 
-  if (!isAllowedAdminEmail(user.email)) {
-    const response = NextResponse.redirect(
-      new URL("/admin?error=not_allowed", origin),
-    );
-    clearOauthCookies(response);
-    return response;
-  }
-
-  const sessionToken = await createAdminSession(user.email);
-  const response = NextResponse.redirect(new URL("/admin", origin));
+  await upsertAccount({
+    email: user.email,
+    name: user.name,
+    avatarUrl: user.picture,
+  });
+  const sessionToken = await createUserSession(user.email);
+  const response = NextResponse.redirect(new URL("/account", origin));
   clearOauthCookies(response);
-  response.cookies.set(ADMIN_COOKIE, sessionToken, {
+  response.cookies.set(SESSION_COOKIE, sessionToken, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
