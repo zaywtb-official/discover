@@ -8,9 +8,9 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Discover — Buy & Sell Authentic Sneakers",
+  title: "Discover — Authentic Clothing",
   description:
-    "The marketplace for authentic sneakers and streetwear. Buy verified pairs or sell what you don't wear.",
+    "A curated marketplace for authentic clothing. Shop verified pieces listed by Discover.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

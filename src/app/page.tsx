@@ -61,8 +61,7 @@ export default function Home() {
           <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-16 pt-36 md:grid-cols-[1.2fr_0.8fr] md:px-8 md:pt-40">
             <div>
               <h1 className="animate-rise max-w-xl text-5xl font-bold leading-[1.05] tracking-[-0.025em] text-white sm:text-6xl md:text-7xl">
-                Shop{" "}
-                <span className="text-accent-top">authentic</span> sneakers.
+                <span className="text-accent-top">Authentic</span> clothing.
               </h1>
             </div>
             <div className="animate-rise-delay max-w-md md:justify-self-end">
@@ -160,7 +159,7 @@ export default function Home() {
       <footer className="border-t border-border bg-bg px-5 py-10 text-sm text-muted md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-white">Discover</p>
-          <p>Authentic sneakers and streetwear, curated by Discover.</p>
+          <p>Authentic clothing, curated by Discover.</p>
         </div>
       </footer>
     </div>
